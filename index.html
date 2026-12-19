@@ -330,7 +330,7 @@
   .picker{display:none;margin-bottom:10px}
   .ming-stage,.iiif-stage{position:relative}
   .status{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:12px;font-size:.85rem;pointer-events:none}
-  .pending img,.failed img{visibility:hidden}
+  .failed img{visibility:hidden}
   :is(.failed,.pending) :is(.spotlight-overlay,.comp-svg,#u1Hotspots){display:none}
   #u1Hotspots{position:absolute;pointer-events:none}
   .hotspot-dot{pointer-events:auto;width:21px;height:21px}
@@ -741,10 +741,21 @@ function loadPhoto(old,n,u){
     status.textContent=ok?'':'圖像未能載入 · 可重試或選用本機圖片';
     if(u){
       if(ok)fit(u);
-      if(u===units[0])resetTip();
+      if(u===units[0] && (tip.querySelector('button') || !ok || !tip.querySelector('p')))resetTip();
     }
   }
-  const timer=setTimeout(()=>finish(false),12000);
+  // Slow connections can deliver a progressive preview before the load event.
+  function checkProgress(){
+    if(!image.isConnected || !frame.classList.contains('pending'))return;
+    if(image.naturalWidth>0){
+      finish(true);
+      return;
+    }
+    if(performance.now()-started>10000)status.textContent='圖像仍在下載，可稍候或重試';
+    timer=setTimeout(checkProgress,500);
+  }
+  const started=performance.now();
+  let timer=setTimeout(checkProgress,250);
   image.onload=()=>finish(true);
   image.onerror=()=>finish(false);
   image.src=local.get(n)||photos[n].img;
