@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>水月與自在｜五代至明代觀音造像的觀看與層累</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark-bg: #0b0b0e;
+    --dark-panel: #141419;
+    --gold: #c9a461;
+    --cyan: #67bdbd;
+    --dark-text: #e6e1d6;
+    --dark-muted: #8d877b;
+    --dark-border: rgba(201, 164, 97, 0.22);
+
+    --paper-bg: #f6f2e9;
+    --paper-panel: #ece6d9;
+    --ink: #1c1b19;
+    --red: #a63a2e;
+    --blue: #2d4f5e;
+    --paper-border: rgba(28, 27, 25, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Noto Serif TC", "PMingLiU", serif;
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    line-height: 1.88;
+    overflow-x: hidden;
+  }
+
+  /* 蘋果風頂部毛玻璃導航 */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(11, 11, 14, 0.78);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: background 0.4s, color 0.4s;
+  }
+  .navbar.light-nav {
+    background: rgba(246, 242, 233, 0.85);
+    border-bottom: 1px solid var(--paper-border);
+    color: var(--ink);
+  }
+  .nav-inner {
+    max-width: 1240px; margin: 0 auto; padding: 14px 28px;
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  }
+  .nav-brand { font-size: 1rem; letter-spacing: 0.16em; color: var(--gold); font-weight: 600; white-space: nowrap; }
+  .light-nav .nav-brand { color: var(--red); }
+  .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+  .nav-links a {
+    color: inherit; text-decoration: none; font-size: 0.82rem; letter-spacing: 0.08em; opacity: 0.75; transition: 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+  .light-nav .nav-links a:hover { color: var(--red); }
+  .progress-bar { height: 2px; background: var(--gold); width: 0%; transition: width 0.1s linear; }
+  .light-nav .progress-bar { background: var(--red); }
+
+  /* Hero & 導言 */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 120px 24px 80px;
+    background: radial-gradient(circle at 50% 35%, #1c1a16 0%, #0b0b0e 72%);
+    text-align: center;
+    position: relative;
+  }
+  .moon-ring {
+    width: 120px; height: 120px; border-radius: 50%;
+    border: 1px solid rgba(201,164,97,0.35);
+    box-shadow: 0 0 60px rgba(201,164,97,0.12);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 28px;
+    font-size: 0.78rem; letter-spacing: 0.25em; color: var(--gold);
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 600; letter-spacing: 0.12em; margin-bottom: 14px;
+  }
+  .hero-sub {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.8rem; color: var(--gold); letter-spacing: 0.22em; margin-bottom: 40px;
+  }
+  .intro-box {
+    max-width: 820px; text-align: justify;
+    background: rgba(20, 20, 25, 0.72);
+    border: 1px solid var(--dark-border);
+    padding: 36px 40px;
+    font-size: 0.98rem; color: #cfc9bc;
+  }
+  .intro-box p + p { margin-top: 18px; }
+  .scroll-cue {
+    margin-top: 42px; font-size: 0.8rem; letter-spacing: 0.2em; color: var(--dark-muted);
+    animation: float 2.4s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(7px)} }
+
+  /* 單元過場橫幅 */
+  .unit-banner {
+    max-width: 960px; margin: 0 auto; padding: 96px 24px 48px; text-align: center;
+  }
+  .unit-num {
+    font-family: "JetBrains Mono", monospace; font-size: 0.78rem; letter-spacing: 0.22em;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .light-section .unit-num { color: var(--red); }
+  .unit-banner h2 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); letter-spacing: 0.08em; margin-bottom: 18px; }
+  .unit-banner p { max-width: 700px; margin: 0 auto; font-size: 0.98rem; opacity: 0.82; }
+
+  /* Apple 風格 Sticky Scrollytelling 雙欄 */
+  .scrolly-container {
+    max-width: 1240px; margin: 0 auto; padding: 20px 28px 110px;
+    display: grid; grid-template-columns: 1.02fr 1fr; gap: 56px; align-items: start;
+  }
+  @media (max-width: 920px) { .scrolly-container { grid-template-columns: 1fr; gap: 32px; } }
+
+  .sticky-stage {
+    position: sticky; top: 84px;
+    display: flex; flex-direction: column;
+  }
+  @media (max-width: 920px) { .sticky-stage { position: relative; top: 0; } }
+
+  /* 展品圖片與互動控制 */
+  .stage-controls {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center;
+  }
+  .ctrl-btn {
+    background: var(--dark-panel); border: 1px solid var(--dark-border); color: var(--dark-text);
+    padding: 7px 13px; font-family: inherit; font-size: 0.8rem; cursor: pointer; transition: 0.22s;
+  }
+  .ctrl-btn.active { background: var(--gold); color: #0b0b0e; border-color: var(--gold); font-weight: 600; }
+  .ctrl-btn.xray-on { background: rgba(103,189,189,0.2); border-color: var(--cyan); color: var(--cyan); }
+
+  .light-section .ctrl-btn {
+    background: var(--paper-panel); border-color: var(--paper-border); color: var(--ink);
+  }
+  .light-section .ctrl-btn.active { background: var(--red); color: #fff; border-color: var(--red); }
+
+  .card-3d-wrap { perspective: 1300px; }
+  .card-3d {
+    position: relative; width: 100%; height: 530px;
+    transform-style: preserve-3d; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .card-3d.flipped { transform: rotateY(180deg); }
+  .stage-face {
+    position: absolute; inset: 0; backface-visibility: hidden;
+    border: 1px solid var(--dark-border);
+    background: radial-gradient(circle at center, #1b1a17 0%, #09090b 88%);
+    overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  .light-section .stage-face {
+    border-color: var(--paper-border);
+    background: #eae4d7;
+  }
+  .stage-face.back { transform: rotateY(180deg); padding: 28px; flex-direction: column; text-align: center; }
+
+  .exhibit-img {
+    width: 100%; height: 100%; object-fit: contain; padding: 14px; transition: filter 0.4s, opacity 0.4s;
+  }
+  .xray-mode .exhibit-img {
+    filter: invert(0.92) hue-rotate(175deg) contrast(1.25) brightness(0.95);
+    opacity: 0.85;
+  }
+  .spotlight-overlay {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle 170px at var(--mx, 50%) var(--my, 45%), rgba(201,164,97,0.08) 0%, rgba(11,11,14,0.78) 72%);
+    transition: opacity 0.3s;
+  }
+  .xray-mode .spotlight-overlay, .no-spot .spotlight-overlay { opacity: 0; }
+
+  /* SVG 熱點與構圖線 */
+  .hotspot-dot {
+    position: absolute; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--cyan); border: 2px solid #fff; cursor: pointer;
+    transform: translate(-50%, -50%); display: none;
+    animation: pulse 1.8s infinite; z-index: 5;
+  }
+  .xray-mode .hotspot-dot { display: block; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(103,189,189,0.75); }
+    70% { box-shadow: 0 0 0 12px rgba(103,189,189,0); }
+    100% { box-shadow: 0 0 0 0 rgba(103,189,189,0); }
+  }
+  .stage-caption-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    margin-top: 10px; font-size: 0.8rem; color: var(--dark-muted);
+  }
+  .light-section .stage-caption-bar { color: #5b564d; }
+  .src-link {
+    color: var(--gold); text-decoration: none; border-bottom: 1px solid transparent; transition: 0.2s;
+  }
+  .src-link:hover { border-bottom-color: currentColor; }
+  .light-section .src-link { color: var(--red); }
+
+  .xray-tip-box {
+    position: absolute; bottom: 14px; left: 14px; right: 14px;
+    background: rgba(11,11,14,0.92); border: 1px solid var(--cyan);
+    color: var(--cyan); padding: 10px 14px; font-size: 0.82rem; display: none; z-index: 6;
+  }
+  .xray-mode .xray-tip-box.visible { display: block; }
+
+  /* 宣紙單元專屬 SVG 構圖線描覆蓋層 */
+  .comp-svg {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+    opacity: 0; transition: opacity 0.45s;
+  }
+  .comp-svg.visible { opacity: 1; }
+
+  /* 展品文字卡片（右側滾動觸發） */
+  .narrative-stack { display: flex; flex-direction: column; gap: 56px; }
+  .exhibit-card {
+    padding: 32px; border: 1px solid var(--dark-border);
+    background: rgba(20, 20, 25, 0.45);
+    transition: border-color 0.35s, background 0.35s, transform 0.35s;
+    cursor: pointer; opacity: 0.55;
+  }
+  .exhibit-card.is-active {
+    opacity: 1; border-color: var(--gold); background: rgba(25, 24, 21, 0.9);
+  }
+  .light-section .exhibit-card {
+    border-color: var(--paper-border); background: rgba(255, 255, 255, 0.35);
+  }
+  .light-section .exhibit-card.is-active {
+    border-color: var(--red); background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 12px 32px rgba(28, 27, 25, 0.06);
+  }
+  .ex-num { font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--gold); margin-bottom: 6px; }
+  .light-section .ex-num { color: var(--red); }
+  .exhibit-card h3 { font-size: 1.45rem; margin-bottom: 8px; font-weight: 600; }
+  .ex-meta {
+    font-size: 0.82rem; color: var(--dark-muted); padding-bottom: 14px; margin-bottom: 16px;
+    border-bottom: 1px solid var(--dark-border);
+  }
+  .light-section .ex-meta { color: #5b564d; border-bottom-color: var(--paper-border); }
+  .exhibit-card p { font-size: 0.96rem; text-align: justify; margin-bottom: 14px; }
+  .exhibit-card p:last-child { margin-bottom: 0; }
+
+  /* 宣紙章節主題背景 */
+  .light-section {
+    background: var(--paper-bg);
+    color: var(--ink);
+  }
+
+  /* 第三單元 & IIIF 比對台 */
+  .finale-wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px 90px; }
+  .finale-grid {
+    display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 44px; align-items: center;
+    margin-bottom: 84px;
+  }
+  @media (max-width: 860px) { .finale-grid { grid-template-columns: 1fr; } }
+  .ming-stage {
+    height: 440px; border: 1px solid var(--dark-border);
+    background: radial-gradient(circle at center, #1c1a16 0%, #09090b 85%);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+
+  .iiif-box {
+    border: 1px solid var(--dark-border);
+    background: var(--dark-panel);
+    padding: 36px;
+  }
+  .iiif-top {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid var(--dark-border);
+  }
+  .iiif-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  @media (max-width: 720px) { .iiif-grid { grid-template-columns: 1fr; } }
+  .iiif-card {
+    background: #0d0d10; border: 1px solid rgba(255,255,255,0.08); padding: 24px;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .iiif-stage {
+    height: 300px; width: 100%; display: flex; align-items: flex-end; justify-content: center;
+    border-bottom: 1px dashed var(--dark-border); padding-bottom: 14px; margin-bottom: 16px;
+  }
+  .iiif-stage img {
+    max-height: 270px; max-width: 100%; object-fit: contain;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: bottom center;
+  }
+  .true-scale .ming-scale-img { transform: scale(0.283); } /* 15cm / 53cm 真实比例 */
+  .tag-list { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; justify-content: center; }
+  .pill { font-size: 0.75rem; border: 1px solid var(--dark-border); padding: 3px 10px; color: var(--gold); }
+
+  /* 結語與典藏資源索引 */
+  .epilogue {
+    max-width: 820px; margin: 40px auto 80px; padding: 48px 36px;
+    border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);
+    text-align: justify;
+  }
+  .epilogue h2 { text-align: center; font-size: 1.6rem; color: var(--gold); margin-bottom: 24px; letter-spacing: 0.14em; }
+  .epilogue p + p { margin-top: 18px; }
+
+  .resources-sec {
+    max-width: 1180px; margin: 0 auto 80px; padding: 0 28px;
+  }
+  .resources-sec h3 {
+    font-size: 1.15rem; color: var(--gold); letter-spacing: 0.12em; margin-bottom: 20px;
+    border-bottom: 1px solid var(--dark-border); padding-bottom: 10px;
+  }
+  .res-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px;
+  }
+  .res-item {
+    border: 1px solid rgba(255,255,255,0.1); padding: 14px 16px; background: var(--dark-panel);
+    font-size: 0.84rem;
+  }
+  .res-item a { color: var(--gold); text-decoration: none; display: block; margin-top: 6px; font-family: "JetBrains Mono", monospace; font-size: 0.75rem; }
+  .res-item a:hover { text-decoration: underline; }
+
+
+  html {scroll-padding-top:76px}
+  .nav-links{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+  .nav-links a[aria-current]{opacity:1;text-decoration:underline;text-underline-offset:5px}
+  .res-item a{overflow-wrap:anywhere}
+  .scrolly-container>*,.finale-grid>*,.iiif-card{min-width:0}
+  .card-3d{height:clamp(280px,calc(100vh - 265px),530px)}
+  .stage-face{-webkit-backface-visibility:hidden}
+  .stage-face.back{overflow:auto;justify-content:safe center;padding:16px}
+  .back svg{max-height:38%;flex:none}
+  .stage-face .exhibit-img{position:absolute;inset:0}
+  .stage-caption-bar{flex-wrap:wrap;gap:6px 12px}
+  .stage-caption-bar span{flex:1 0 100%}
+  .source-actions,.picker{display:flex;gap:8px;flex-wrap:wrap}
+  .source-actions button,.picker button{font-size:.8rem;padding:5px 10px}
+  .picker{display:none;margin-bottom:10px}
+  .ming-stage,.iiif-stage{position:relative}
+  .status{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:12px;font-size:.85rem;pointer-events:none}
+  .pending img,.failed img{visibility:hidden}
+  :is(.failed,.pending) :is(.spotlight-overlay,.comp-svg,#u1Hotspots){display:none}
+  #u1Hotspots{position:absolute;pointer-events:none}
+  .hotspot-dot{pointer-events:auto;width:21px;height:21px}
+  .hotspot-dot::after{content:'';position:absolute;inset:-9px}
+  .xray-tip-box{position:static;margin-top:8px;line-height:1.6}
+  #u1TipBox.visible{display:block}
+  .iiif-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .iiif-stage img{height:100%;width:100%;object-position:center bottom}
+  .true-scale .ming-scale-img{transform:scale(calc(15 / 53))}
+  .true-scale .iiif-stage::before{content:'';position:absolute;left:0;bottom:14px;width:4px;background:var(--gold);height:270px;z-index:1}
+  .true-scale .iiif-card:last-child .iiif-stage::before{height:calc(270px * 15 / 53)}
+  .iiif-card h4{text-align:center}
+  :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  @media(max-width:920px),(max-height:560px){
+    .scrolly-container{grid-template-columns:minmax(0,1fr);gap:18px;padding:12px 16px 48px}
+    .sticky-stage{position:relative;top:0}
+    .picker{display:flex}
+    .narrative-stack .exhibit-card:not(.is-active){display:none}
+    .card-3d{height:clamp(270px,46svh,480px)}
+    .nav-inner{gap:12px;padding:12px}
+    .nav-brand{font-size:.85rem;letter-spacing:.06em}
+    .nav-links{gap:16px}
+    .exhibit-card,.intro-box,.epilogue{padding:20px}
+    .finale-wrap,.resources-sec{padding-inline:14px}
+    .iiif-box{padding:12px}
+    .iiif-grid{gap:8px}
+    .iiif-card{padding:8px;font-size:.85rem}
+    .stage-controls .ctrl-btn{padding:8px;font-size:.76rem}
+    .res-grid{grid-template-columns:1fr}
+    .unit-banner{padding:56px 18px 24px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <div class="nav-brand">水月與自在</div>
+    <div class="nav-links">
+      <a href="#intro">展覽導言</a>
+      <a href="#unit1">一 · 姿態與神性</a>
+      <a href="#unit2">二 · 形構與層累</a>
+      <a href="#unit3">三 · 方寸歸真與尺度對照</a>
+      <a href="#epilogue">結語與典藏資源</a>
+    </div>
+  </div>
+  <div class="progress-bar" id="progressBar"></div>
+</nav>
+
+<!-- Hero & 展覽導言 -->
+<header class="hero" id="intro">
+  <div class="moon-ring">WATER-MOON</div>
+  <h1>水月與自在</h1>
+  <div class="hero-sub">FIVE DYNASTIES TO MING · 跨館聯合線上特展</div>
+  <div class="intro-box">
+    <p>「一膝曲起，另一足或橫盤、或下垂，身體微傾」，這是佛教造像極具親和力的「自在坐」，亦常稱「遊戲坐」。在嚴格的印度佛學儀軌中，一膝抬高、另一腿橫盤於同一平面且臂膀不撐座面，才是狹義的「王者遊戲坐」；中國造像則常融以一足下垂的樣式。如玄奘譯《般若波羅蜜多心經》中的「觀自在菩薩」，「自在」並非單純鬆弛，而是洞徹萬象後超越執著的精神境界。此姿自唐代漸與周昉創製的「水月觀音」相融，至宋遼金元尤盛；北方造像更常以厚實軀幹配柔美面容，展現「超越性別」的典雅神性。其意境揉合《華嚴經》南海補怛洛迦山聖境，與佛法「水中月」無實體、喻萬象如幻的哲理。</p>
+    <p>本展匯聚五代至明代八件珍藏——首尾為五代與明代銅像，中列六尊宋遼金元大型木雕。展覽視「自在坐」為「觀看」與「詮釋」的框架：低垂的眼瞼、背後的裝藏腔、古今釘榫拼接，以及層層疊加又被現代揭開的彩繪，皆在追問造像的「真實」由哪一層物質定義。我們眼前的自在神韻，究竟源自工匠初創，還是後世塗抹、修補與凝視的層累？邀您在仰望菩薩之際，看見那些被隱藏、覆蓋與重塑的歷史層次。</p>
+  </div>
+  <div class="scroll-cue">向下滑動進入第一單元 ↓</div>
+</header>
+
+<!-- 第一單元：暗黑禪室 (Style 1) -->
+<section id="unit1">
+  <div class="unit-banner">
+    <div class="unit-num">UNIT 01 · DARK ROOM</div>
+    <h2>第一單元：姿態與神性——從「王者遊戲」到「超越性別」</h2>
+    <p>從五代吳越金銅啟程，步入遼金木雕殿堂。本單元對照從繪畫轉譯為造像的姿態母本、雙腿同平面的「王者遊戲坐」，以及厚實身軀與柔美面容並存的「超越性別」神性。</p>
+  </div>
+
+  <div class="scrolly-container">
+    <!-- 左側鎖定舞台 -->
+    <div class="sticky-stage">
+      <div class="stage-controls">
+        <button class="ctrl-btn active" id="u1LightBtn" onclick="setU1Mode('light')">水月微光</button>
+        <button class="ctrl-btn" id="u1XrayBtn" onclick="setU1Mode('xray')">結構示意</button>
+        <button class="ctrl-btn" id="u1FlipBtn" onclick="flipU1()">背面示意</button>
+      </div>
+      <div class="card-3d-wrap">
+        <div class="card-3d" id="u1Card3d">
+          <div class="stage-face" id="u1FrontFace">
+            <img id="u1Img" class="exhibit-img" referrerpolicy="no-referrer" alt="觀音造像" />
+            
+            <div class="spotlight-overlay" id="u1Spot"></div>
+            <div id="u1Hotspots"></div>
+            <div class="xray-tip-box" id="u1TipBox">點擊發光節點讀取結構資訊</div>
+          </div>
+          <div class="stage-face back">
+            <svg width="160" height="210" viewBox="0 0 200 260" fill="none" style="margin-bottom:14px;">
+              <path d="M100 30 C115 30 120 52 110 72 C132 82 145 115 150 175 C154 210 140 230 100 230 C60 230 46 210 50 175 C55 115 68 82 90 72 C80 52 85 30 100 30 Z" stroke="#8d877b" stroke-width="1.5"/>
+              <rect x="84" y="102" width="32" height="58" stroke="#c9a461" stroke-width="2" stroke-dasharray="4 3" fill="rgba(201,164,97,0.12)"/>
+            </svg>
+            <h4 style="color:var(--gold);margin-bottom:8px;" id="u1BackTitle">背面視野與內部構造</h4>
+            <p style="font-size:0.88rem;color:#b8b1a3;max-width:340px;" id="u1BackText"></p>
+          </div>
+        </div>
+      </div>
+      <div class="stage-caption-bar">
+        <span id="u1Label">01 / 08 · 五代吳越國《鎏金銅水月觀音》</span>
+        <a class="src-link" id="u1Link" href="#" target="_blank" rel="noopener">館藏來源 ↗</a>
+      </div>
+    </div>
+
+    <!-- 右側滾動敘事卡 -->
+    <div class="narrative-stack" id="u1Cards"></div>
+  </div>
+</section>
+
+<!-- 第二單元：宣紙長卷 (Style 2) -->
+<section class="light-section" id="unit2">
+  <div class="unit-banner">
+    <div class="unit-num">UNIT 02 · EDITORIAL SCROLL</div>
+    <h2>第二單元：形構與層累——宋金至元木雕的姿態平衡與表裏時間</h2>
+    <p>宋金至元木雕兼具構圖巧思與時間層累。本單元自「一放一收」至「垂目內斂」，對照四件造像的視覺平衡，並透過裝藏腔、修補釘榫與歷代疊彩，讀出木胎表裏的生命史。</p>
+  </div>
+
+  <div class="scrolly-container">
+    <!-- 左側宣紙鎖定舞台 -->
+    <div class="sticky-stage">
+      <div class="stage-controls">
+        <button class="ctrl-btn active" id="u2OverlayBtn" onclick="toggleU2Overlay()">構圖示意線：開啟</button>
+        <button class="ctrl-btn" id="u2FlipBtn" onclick="flipU2()">背面示意</button>
+      </div>
+      <div class="card-3d-wrap">
+        <div class="card-3d" id="u2Card3d">
+          <div class="stage-face no-spot" id="u2FrontFace">
+            <img id="u2Img" class="exhibit-img" referrerpolicy="no-referrer" alt="宋元木雕觀音" />
+            
+            <!-- SVG 構圖示意線覆蓋層 -->
+            <svg class="comp-svg visible" id="u2SvgOverlay" viewBox="0 0 400 500"></svg>
+          </div>
+          <div class="stage-face back">
+            <svg width="160" height="210" viewBox="0 0 200 260" fill="none" style="margin-bottom:14px;">
+              <path d="M100 30 C115 30 120 52 110 72 C132 82 145 115 150 175 C154 210 140 230 100 230 C60 230 46 210 50 175 C55 115 68 82 90 72 C80 52 85 30 100 30 Z" stroke="#1c1b19" stroke-width="1.4"/>
+              <rect x="82" y="100" width="36" height="62" stroke="#a63a2e" stroke-width="2" stroke-dasharray="4 3" fill="rgba(166,58,46,0.12)"/>
+            </svg>
+            <h4 style="color:var(--red);margin-bottom:8px;" id="u2BackTitle">表裏履歷與背面裝藏</h4>
+            <p style="font-size:0.88rem;color:#4a463f;max-width:340px;" id="u2BackText"></p>
+          </div>
+        </div>
+      </div>
+      <div class="stage-caption-bar">
+        <span id="u2Label">04 / 08 · 宋《觀音菩薩》</span>
+        <a class="src-link" id="u2Link" href="#" target="_blank" rel="noopener">館藏來源 ↗</a>
+      </div>
+    </div>
+
+    <!-- 右側滾動敘事卡 -->
+    <div class="narrative-stack" id="u2Cards"></div>
+  </div>
+</section>
+
+<!-- 第三單元（尾聲）＋ IIIF 真實尺度對照台 -->
+<section id="unit3">
+  <div class="unit-banner">
+    <div class="unit-num">UNIT 03 · EPILOGUE OBJECT</div>
+    <h2>第三單元（尾聲）：方寸歸真——水月意象的定型與迴響</h2>
+    <p>展廳終點收束於十五厘米的明代銅像。方寸間儀軌與符號俱足，水月觀音至此定型為經典範式，並與開篇五代吳越金銅遙相呼應，完成七百年的材質輪迴。</p>
+  </div>
+
+  <div class="finale-wrap">
+    <div class="finale-grid">
+      <div>
+        <div class="ming-stage">
+          <img class="exhibit-img" referrerpolicy="no-referrer" src="https://img.dpm.org.cn/Uploads/Picture/dc/3098.jpg" alt="明代銅水月觀音造像" />
+          
+        </div>
+        <div class="stage-caption-bar">
+          <span>08 / 08 · 故宮博物院｜明《銅水月觀音造像》</span>
+          <a class="src-link" href="https://www.dpm.org.cn/collection/sculptures.html" target="_blank" rel="noopener">故宮雕塑典藏 ↗</a>
+        </div>
+      </div>
+
+      <div class="exhibit-card is-active" style="cursor:default;">
+        <div class="ex-num">EXHIBIT 08 · 故宮博物院（新00074896）</div>
+        <h3>明代《銅水月觀音造像》</h3>
+        <div class="ex-meta">明代｜銅｜高 15 厘米｜故宮博物院</div>
+        <p>歷經五代至宋元的數百年演變，這尊高僅十五厘米的明代銅像，標誌著水月觀音從「意境探索」走向「規範定型」的成熟階段。造像雖保留遊戲坐的經典骨架——右腿支起搭臂、左足垂蹬磐石、左手按壓座面，但整體節奏已趨於中正穩重，早期隱逸的鬆弛感有所收斂，轉而展現端莊嫻靜的氣度。</p>
+        <p>與此同時，觀音的形象符號體系亦被充實固化：菩薩眉間現白毫相，頭戴鏤空花蔓寶冠、寶繒垂落肩側，佩戴成套繁複的瓔珞臂釧；左肩斜披源自古典觀音儀軌的「仁獸皮」（左胸處可見獸首紋樣），披帛繞過肩臂，左端被左手按壓於座面，右端則由右手輕提垂下；長裙衣褶層疊覆座，飽滿圓潤的面相與規整五官更流露出慈悲溫煦的世俗親和力。身下磐石座雖延續水月的山石母題，但其作用已從早年營造幽隱空間，轉為約定俗成的題材標識。彼時水月觀音已納入漢傳「三十三觀音」分類框架，造形演變遂成為既有程式內的精微調適——相較於五代吳越造像「以姿態造意境」，明代銅像更偏重「以符號識身份」，以精雕繁麗的裝飾與標準化儀軌，在方寸之間平衡了「自在水月」的清逸與殿堂、案頭供奉所需的莊重感。</p>
+      </div>
+    </div>
+
+    <!-- IIIF 跨館真實尺度並排對照台 -->
+    <div class="iiif-box" id="iiifBox">
+      <div class="iiif-top">
+        <div>
+          <h3 style="font-size:1.3rem;color:var(--gold);margin-bottom:4px;">跨館高度對照：五代吳越國 vs 明代故宮</h3>
+          <p style="font-size:0.86rem;color:var(--dark-muted);">切換後以金色標尺比較原件高度。照片含留白，僅供參考。</p>
+        </div>
+        <button class="ctrl-btn" id="iiifScaleBtn" onclick="toggleIIIFScale()">比較高度（53 cm 與 15 cm）</button>
+      </div>
+      <div class="iiif-grid">
+        <div class="iiif-card">
+          <div class="iiif-stage">
+            <img referrerpolicy="no-referrer" src="https://p5.itc.cn/images01/20220206/f08734fe33fa41d8935d1912b1286e36.jpeg" alt="五代吳越鎏金銅水月觀音" />
+          </div>
+          <h4>01. 五代吳越國《鎏金銅水月觀音》</h4>
+          <p style="font-size:0.82rem;color:var(--dark-muted);">高 53 厘米｜中國國家博物館</p>
+          <div class="tag-list">
+            <span class="pill">圓輪狀火焰背光</span><span class="pill">淨瓶與岩座</span><span class="pill">以姿態造意境</span>
+          </div>
+        </div>
+        <div class="iiif-card">
+          <div class="iiif-stage">
+            <img class="ming-scale-img" referrerpolicy="no-referrer" src="https://img.dpm.org.cn/Uploads/Picture/dc/3098.jpg" alt="明代銅水月觀音造像" />
+          </div>
+          <h4>08. 明代《銅水月觀音造像》</h4>
+          <p style="font-size:0.82rem;color:var(--dark-muted);">高 15 厘米｜故宮博物院</p>
+          <div class="tag-list">
+            <span class="pill">花蔓冠與仁獸皮</span><span class="pill">右手輕提披帛</span><span class="pill">以符號識身份</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 結語與館藏資源連結 -->
+<section id="epilogue">
+  <div class="epilogue">
+    <h2>展覽結語</h2>
+    <p>觀音之所以低眉，並非迴避塵世，而是以超越執著的「自在」，觀照人間萬千祈願。</p>
+    <p>走過這八尊跨越七百年的造像，我們看見觀音從五代吳越的鎏金微光，走入宋遼金元雄渾溫潤的木雕群像，最終收束於明代方寸間的典範金銅；也看見看似靜止的菩薩身軀，其實在時間裡不斷生長——工匠鑿下的姿態平衡、信眾納藏背後的聖物祈願，以及歷代添繪修補的彩飾，共同構成了眼前的真實。</p>
+    <p>正如水中月影本無定形，觀音的「自在」，從不凍結於某個原初瞬間，而在於祂能承載不同時代的目光與重塑，依然安然端坐。步出展廳、回望那低垂的眼瞼時，或許您會發現：被這份凝視照見的，不只是造像層疊的歷史，更是我們看待時間與真實的方式。</p>
+  </div>
+
+  <div class="resources-sec">
+    <h3>八大館藏來源與線上博物館延伸資源（Resource Links）</h3>
+    <div class="res-grid">
+      <div class="res-item"><strong>01. 中國國家博物館</strong>｜五代吳越國《鎏金銅水月觀音》<a href="https://www.chnmuseum.cn/" target="_blank" rel="noopener">https://www.chnmuseum.cn/ ↗</a></div>
+      <div class="res-item"><strong>02. 大都會藝術博物館</strong>｜遼《水月觀音》(28.56)<a href="https://www.metmuseum.org/art/collection/search/42731" target="_blank" rel="noopener">metmuseum.org/.../42731 ↗</a></div>
+      <div class="res-item"><strong>03. 納爾遜—阿特金斯</strong>｜遼／金《南海觀音》(34-10)<a href="https://art.nelson-atkins.org/objects/597/guanyin-of-the-southern-sea" target="_blank" rel="noopener">art.nelson-atkins.org/.../597 ↗</a></div>
+      <div class="res-item"><strong>04. 舊金山亞洲藝術博物館</strong>｜宋《觀音菩薩》(B60S24+)<a href="https://searchcollection.asianart.org/objects/4845/" target="_blank" rel="noopener">searchcollection.asianart.org/.../4845 ↗</a></div>
+      <div class="res-item"><strong>05. 克利夫蘭藝術博物館</strong>｜北宋至金《坐姿觀音》(1984.70)<a href="https://www.clevelandart.org/art/1984.70" target="_blank" rel="noopener">clevelandart.org/art/1984.70 ↗</a></div>
+      <div class="res-item"><strong>06. 普林斯頓大學美術館</strong>｜南宋《自在坐觀音》(y1950-66)<a href="https://artmuseum.princeton.edu/art/collections/objects/23888" target="_blank" rel="noopener">artmuseum.princeton.edu/.../23888 ↗</a></div>
+      <div class="res-item"><strong>07. 費城藝術博物館</strong>｜元《自在坐觀音》(1925-53-11)<a href="https://www.philamuseum.org/collections/objects/41538" target="_blank" rel="noopener">philamuseum.org/.../41538 ↗</a></div>
+      <div class="res-item"><strong>08. 故宮博物院</strong>｜明《銅水月觀音造像》(新00074896)<a href="https://www.dpm.org.cn/collection/sculptures.html" target="_blank" rel="noopener">dpm.org.cn/collection/sculptures ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<script>
+const unit1Data = [
+  {
+    num: "EXHIBIT 01 · 中國國家博物館",
+    title: "五代吳越國《鎏金銅水月觀音》",
+    meta: "五代吳越國（907–978 年）｜銅鎏金｜高 53 厘米（1957 年浙江金華萬佛塔地宮出土）",
+    img: "https://p5.itc.cn/images01/20220206/f08734fe33fa41d8935d1912b1286e36.jpeg",
+    link: "https://www.chnmuseum.cn/",
+    p1: "這尊五代吳越國鎏金銅像出土於浙江金華萬佛塔地宮，堪稱水月觀音由平面繪畫轉化為立體雕塑的早期典範。水月觀音相傳源自中唐畫家周昉的創製，本是臨水觀月的絹素意象；吳越工匠並未堆砌繁複的宗教符號，而是以極具空間感的姿態暗示主題：菩薩右膝曲起、右臂輕搭其上，左腿自然垂落、左臂後撐岩座，身軀微側而舒展，捨棄正面對稱的傳統儀軌，取幽岩閒居的隱士氣象；法衣輕裹雙腿、褶紋隨坐勢自然牽引，將畫卷中的臨水神韻凝聚為可觀可感的立體形象。",
+    p2: "造像面相承襲晚唐秀潤遺風，長圓臉龐配以柔細彎眉與低斂視線，氣質清寂內斂；高髻前安奉簡潔化佛寶冠，胸前瓔珞與繞臂披帛清淡洗鍊，依貼身軀垂落，不奪肢體流暢之美。身後圓輪狀火焰紋大背光以滿輪喻月影，身下以層疊山石替代傳統蓮台，右側岩台置有淨瓶，純粹以環境載體點明意境。彼時江南吳越國崇佛甚篤，水月觀音尚未納入固定化的「三十三觀音」分類體系，工匠得以自由揮灑，以審美化、禪意化的身體語言，為宋元及後世造像樹立了兼備自然生氣與精神靜謐的姿態母本。",
+    backTitle: "早期範式與地宮出土脈絡",
+    backText: "1957 年出土於金華萬佛塔地宮，圓輪狀背光與銅鑄山石座，為南方吳越國將水月畫意立體化的原創傑作。",
+    hotspots: [
+      { x: 50, y: 18, tip: "【圓輪火焰背光與化佛冠】高髻前安奉化佛，背後圓輪以滿月喻清淨虛空。" },
+      { x: 64, y: 66, tip: "【右側岩台淨瓶】以環境物件與山石台座點題，不靠繁複文字標識。" }
+    ]
+  },
+  {
+    num: "EXHIBIT 02 · 大都會藝術博物館（28.56）",
+    title: "遼《水月觀音》",
+    meta: "遼（11 世紀）｜柳木拼接，殘留彩繪｜高 118.1 × 寬 95.3 × 深 71.1 厘米",
+    img: "https://collectionapi.metmuseum.org/api/collection/v1/iiif/42731/156692/main-image",
+    link: "https://www.metmuseum.org/art/collection/search/42731",
+    p1: "與多數一足下垂的變體不同，這尊遼代柳木觀音恪守印度佛學造像傳統中狹義的「王者遊戲坐」：右膝高抬，左腿橫盤於身前，雙腿同處一平面；左臂自然垂搭於身側而不撐壓台面，雙肩微舒，使整體坐姿顯得尤為豁達從容，兼具北方造像特有的雄渾氣度。原配山石底座與表面彩繪歷經歲月已大半佚失，卻讓柳木胎體精湛的刀法、流轉於肩臂腰腹的衣褶，以及隨形體起伏的肌肉線條徹底顯露，在殘存的淡雅色澤映襯下，散發出返璞歸真的蒼古美感。",
+    p2: "然而，這尊看似渾然一體的木雕內部卻暗藏玄機。博物館的 X 光檢測揭示，造像體內隱蔽著頭部與軀幹兩處裝藏腔；其中軀幹腔室門內側更留有銅鏡外形的圓形凹陷，由於銅鏡在古代禮儀中象徵驅邪護佑與光明觀照，學者推測昔日腔內曾嵌置銅鏡，將鏡面朝內反射，象徵照見佛性光明。全像由多塊柳木分別雕鑿，藉木栓與鐵釘拼合，需要極高接榫技藝方能嚴絲合縫；經科學檢視，雙臂自肘部至指尖皆為後世替換，木塊接縫亦曾歷經多次批灰修補，形成歷時性的修繕實錄。這尊造像既是古典坐姿的珍稀實例，也為觀眾掀開了木雕「表裏層累」的序幕。",
+    backTitle: "X 光透視：雙裝藏腔與銅鏡凹陷",
+    backText: "X 光顯示頭、胸皆有裝藏腔，胸門內側留有銅鏡圓形凹陷，鏡面朝內反射照見光明；雙臂肘部以下為後世替換，多木塊以木栓鐵釘拼合。",
+    hotspots: [
+      { x: 50, y: 20, tip: "【頭部裝藏腔】X 光揭示頭顱內隱蔽封藏空間。" },
+      { x: 50, y: 42, tip: "【胸腔與銅鏡凹陷】門內側圓形凹槽昔日或嵌置銅鏡朝內反射光明。" },
+      { x: 64, y: 68, tip: "【雙腿同平面】嚴格遵循印度「王者遊戲坐」，左臂自然垂側不撐座。" }
+    ]
+  },
+  {
+    num: "EXHIBIT 03 · 納爾遜—阿特金斯藝術博物館（34-10）",
+    title: "遼／金《南海觀音》",
+    meta: "遼或金（11–12 世紀）｜楊木雕，多層彩繪｜連座高 241.3 × 寬 167.6 × 深 110.5 厘米",
+    img: "https://naguide.org/wp-content/uploads/2020/11/fgg_34-10_Chinese-SeatedGuanyinBodhisattva.png",
+    link: "https://art.nelson-atkins.org/objects/597/guanyin-of-the-southern-sea",
+    p1: "本作題材緊扣《華嚴經》觀音居南海補怛洛迦山（後世比附為浙江普陀山）海島岩窟說法的聖境。造像捨棄傳統蓮花寶座，而以青苔點綴的峭峻山石點明海島道場；菩薩背依岩壁、一膝曲起、一足下垂，身著天衣與繁複長裙，衣褶飄帶彷彿隨海風輕拂岩畔，配合自在坐姿的慵懶舒展，展現十一至十二世紀中國北方大型木雕的巔峰水準，亦流露出親近世俗眾生的自在情懷。尤為動人的是其造像美學：上身仍保留遼金北方造像略顯厚實的男性軀幹特徵，面龐卻清俊柔和、雙眉彎秀、手勢纖巧靈動，完美詮釋了佛典中觀音「超越性別」的典雅神性。",
+    p2: "這尊連座高達兩米四的鉅製，除右前臂為後世另行拼接外，整體造像連同繁複的山石底座，皆由一整根極為粗壯的楊木幹雕鑿而成，足見當時木作工藝之宏大。科學檢測更顯示，此像曾歷經至少三次以上重繪，於十四與十六世紀兩度重新塗金；脫落的表面亦暴露出歷代敷色，如昔日柔美寫實的肉粉色肌膚與衣裙上細膩的平塗金線。長裙經年累月觸摸而顯現的磨損與煙燻痕跡，正是數個世紀以來無數信眾在寺廟祈禱時親手觸摸留下的歷史印記，使其宛如一位歷經歲月洗禮的世間覺者。",
+    backTitle: "整木巨構與百年重繪軌跡",
+    backText: "連座由單根粗壯楊木雕成（僅右前臂為後加），背部開有裝藏孔；表面歷經三次以上重繪及十四、十六世紀兩度塗金，長裙留有信眾撫觸磨損。",
+    hotspots: [
+      { x: 50, y: 34, tip: "【超越性別之美】厚實北方男性軀幹搭配清俊柔和面龐與纖巧手勢。" },
+      { x: 35, y: 58, tip: "【三次以上重繪與雙重塗金】露出昔日肉粉色肌膚與衣裙平塗金線。" }
+    ]
+  }
+];
+
+const unit2Data = [
+  {
+    num: "EXHIBIT 04 · 舊金山亞洲藝術博物館（B60S24+）",
+    title: "宋《觀音菩薩》",
+    meta: "宋（1100–1200 年）｜泡桐木，帶彩繪｜高 132.1 × 寬 101.6 × 深 63.5 厘米",
+    img: "https://upload.wikimedia.org/wikipedia/commons/0/0d/Seated_Guanyin_Asian_Art_Museum_SF_B60S24%2B.JPG",
+    link: "https://searchcollection.asianart.org/objects/4845/",
+    p1: "此像以「一放一收」的構圖建立動靜平衡。觀者的視線常先被左側從右臂垂落至膝頭的衣褶吸引，衣紋沿手臂下滑、繞過凸起的右膝再垂直垂落至底座，使鬆弛坐姿有了清晰的視覺導向。觀音右膝高起、左腿盤坐，身軀微向左傾；右臂沿膝伸出、右掌下垂，左手抬於身側；與這條向外展開的斜線相對，胸前項圈與下垂衣紋向內收束於身軀，令盤坐不對稱卻不失穩重。視線隨頭冠垂目而下，經胸腹、右臂延至垂落的手掌，再落於寬闊膝部；左臂與軀幹間留出的空隙，更賦予造像鮮明的前後景深，展現宋代木雕寫實而優雅的空間感，也見證「自在」並非僅是宗教儀軌，而是由身體、衣紋與空間共同建立的平衡。",
+    p2: "在精妙的造型之下，這尊泡桐木雕同樣承載著漫長的物質履歷。造像背後設有封存聖物的裝藏腔，四肢與軀幹之間可見木栓與古今鐵釘多次拼接修補的痕跡，底座亦鑿有減重防裂孔洞；表面更歷經多次重繪，現存局部彩繪剝落、石膏底料斑駁且伴隨深淺色痕。單看今日暗沉斑駁的表層，已難以直接推知宋代初成時的敷彩原貌；在金飾殘跡與灰白胎底之間，正揭示數百年信仰維繫與時間改寫下、造像表層不斷更迭的歷史。",
+    backTitle: "裝藏腔與古今釘榫拼接",
+    backText: "泡桐木背後闢有裝藏空間，四肢與軀幹之間見木栓及古今鐵釘多次修補拼接，底座設有減重防裂孔，並歷經反覆重繪。",
+    svg: `<line x1="150" y1="165" x2="95" y2="380" stroke="#a63a2e" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <path d="M195 150 Q225 200 205 270" fill="none" stroke="#2d4f5e" stroke-width="2.5"/>
+          <rect x="255" y="180" width="44" height="90" fill="rgba(45,79,94,0.16)" stroke="#2d4f5e" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <text x="54" y="290" fill="#a63a2e" font-size="13" font-family="Noto Serif TC">一放（斜線）</text>
+          <text x="235" y="170" fill="#2d4f5e" font-size="13" font-family="Noto Serif TC">臂間留白景深</text>`
+  },
+  {
+    num: "EXHIBIT 05 · 克利夫蘭藝術博物館（1984.70）",
+    title: "北宋晚期至金《坐姿觀音》",
+    meta: "北宋晚期至金（約 12–13 世紀）｜木雕彩繪鎏金｜通高 138 厘米",
+    img: "https://openaccess-cdn.clevelandart.org/1984.70/1984.70_web.jpg",
+    link: "https://www.clevelandart.org/art/1984.70",
+    p1: "與前作向外舒展的斜線張力不同，這尊通高近一米四的北宋晚期至金木雕，以「前傾聚斂」的姿態營造出更為親近的觀看關係。造像原坐於象徵南海聖境的岩座之上（原座今已佚失），菩薩右膝曲起、雙臂鬆弛折疊於膝前，身軀微微前傾；衣紋自右腳下連續垂落，轉折處留有流暢而寫實的手繪粗細變化，柔和的線條順應軀幹重心向下聚攏，使整體構圖顯得沉靜穩重。那略微低垂的頭顱與溫潤神情，流露出作為「靈魂引導者」的慈悲慰藉，讓高踞殿堂的神像彷彿俯身傾聽人間疾苦。",
+    p2: "若說姿態建立起跨時空的凝視，造像的表層則保存了時間沉積的厚度。與舊金山藏品相似，這尊木雕亦曾歷經後世反覆塗飾：一九八四年入藏克利夫蘭藝術博物館時，通體覆蓋著厚重的後世保護清漆與油漆，宋金時期的原彩早已隱沒。此後修復師逐層剝除覆蓋漆層，使底下的礦物紅、綠彩繪與衣紋貼金重現，令昔日暖色肌膚與柔和敷彩變得具體可感。然而，在剝離與留存之間，被揭開的宋金原彩與曾覆蓋其上的歷代漆層，共同見證了造像跨越數百年的生命延續——每一層色彩的疊加與顯現，都是不同時代與觀音對話的實質印記。",
+    backTitle: "層層疊壓的時間色階",
+    backText: "1984 年入藏時通體覆滿深色清漆與油漆；剝離覆蓋層後，底層礦物紅綠彩繪與衣紋貼金重現，展現跨越數百年的色彩履歷。",
+    svg: `<path d="M185 95 Q205 190 195 360" fill="none" stroke="#a63a2e" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <circle cx="195" cy="120" r="26" fill="none" stroke="#2d4f5e" stroke-width="1.8"/>
+          <text x="215" y="190" fill="#a63a2e" font-size="13" font-family="Noto Serif TC">前傾聚斂重心</text>
+          <text x="225" y="124" fill="#2d4f5e" font-size="13" font-family="Noto Serif TC">慈悲俯視視線</text>`
+  },
+  {
+    num: "EXHIBIT 06 · 普林斯頓大學美術館（y1950-66）",
+    title: "南宋《自在坐觀音》",
+    meta: "南宋（約 1250 年）｜木雕，白粉底施藍綠、紅、金彩及浮雕紋飾｜高 110 × 寬 79 × 深 50 厘米",
+    img: "https://p4.itc.cn/q_70/images03/20220722/9b91537a223d40819401e28b969c1b96.jpeg",
+    link: "https://artmuseum.princeton.edu/art/collections/objects/23888",
+    p1: "繼前兩作的斜線張力與前傾聚斂之後，這尊南宋木雕轉而以「一撐一擺」的力學關係，建立起端凝穩固的結構平衡。菩薩右臂橫過右膝、手指鬆弛垂落，形成由左上斜向右下的趨勢；左臂向下伸直、左掌穩撐於座面，以相反的支撐力道將微傾的頭部與屈膝姿態拉回中軸，避免構圖失衡。衣飾的繁簡調度亦與之呼應——浮雕紋飾集中於高冠、胸前瓔珞、膝部、裙擺與披帛，胸腹則保留相對平滑的曲面，使視線在細密衣褶與飽滿體積之間往復流轉；右臂頂前、左掌後撐與垂落衣擺形成鮮明的前後層次，令「自在」在鬆弛中更顯從容自持。",
+    p2: "普林斯頓大學美術館研究指出，自在坐以開放親和的姿態詮釋菩薩留駐世間救度眾生的願力，而非僅等同於「慵懶」。在物質層面上，這尊南宋造像亦延續了前件所見的「疊彩」歷史，卻展現出另一種時代對話的形態：造像雖歷經歲月剝蝕而顏料斑駁，仍可見白粉底層上殘留的石青、石綠、朱紅與金箔等南宋礦物彩繪；衣裙與披帛上部分凸起的浮雕紋飾，則據館方檢視推測為明代重修時所添飾。不同於單純覆蓋漆層，明代匠師是在南宋原構之上「添衣加彩」，使宋代清雅與明代華飾共存於一體，見證信仰如何跨越朝代接力延續。",
+    backTitle: "宋彩明飾的跨代共存",
+    backText: "白粉底層保有南宋石青、石綠、朱紅與金箔殘片，而衣裙上凸起的浮雕花紋推測為明代重修所添，呈現跨朝代的「添衣加彩」。",
+    svg: `<line x1="120" y1="165" x2="215" y2="270" stroke="#a63a2e" stroke-width="2.5"/>
+          <line x1="250" y1="185" x2="270" y2="335" stroke="#2d4f5e" stroke-width="2.8"/>
+          <line x1="200" y1="60" x2="200" y2="410" stroke="rgba(28,27,25,0.35)" stroke-width="1.4" stroke-dasharray="4 4"/>
+          <text x="68" y="158" fill="#a63a2e" font-size="13" font-family="Noto Serif TC">右臂一擺</text>
+          <text x="276" y="275" fill="#2d4f5e" font-size="13" font-family="Noto Serif TC">左掌一撐</text>`
+  },
+  {
+    num: "EXHIBIT 07 · 費城藝術博物館（1925-53-11）",
+    title: "元《自在坐觀音》",
+    meta: "元（1271–1368 年）｜黃木彩繪｜高 124.5 × 寬 81.3 × 深 50.8 厘米",
+    img: "https://iiif.micr.io/Bscjc/full/1200,/0/default.jpg",
+    link: "https://www.philamuseum.org/collections/objects/41538",
+    p1: "相較於宋金木雕鮮明的力學支撐，這尊元代黃木造像將視覺張力收斂為柔和內省的靜謐氣韻。菩薩右膝曲起並搭置右臂，另一臂向後撐住岩座，身軀微微傾側；衣紋順著曲起的右腿與身側層層垂落，線條溫潤流暢，與下方粗簡嶙峋的岩座形成細膩的質感對比。造像面容低垂、眼瞼微斂，觀者的視線自然被引向低垂的眼眸與鬆弛的肩頸，構成一種向內收斂的觀看狀態——彷彿提示世人：菩薩垂首觀照的並非實水，而是佛法「水中月」無實體、喻萬象如幻的清寂境界。",
+    p2: "其身軀尚存些許彩繪與貼金殘跡；當觀眾如觀看舊金山藏品般繞行至造像背後，可見一處明顯的矩形開口，將視線再度引回木雕內部的神聖構造。這正是佛教造像開光時封存經卷、珠寶與五穀的「裝藏腔」；依費城藝術博物館藏品紀錄，此處昔日亦曾納藏聖物以「激活」神祇，令雕像猶如具足五臟六腑而擁有內在生命。由宋至元，這尊木雕最終將本單元「形構」與「層累」的雙重追問凝於一身：正面是象徵如幻水月的虛像，背後卻以實物裝藏賦予神祇生機——觀音的「在場」，究竟由面向大眾的一面承擔，還是由隱蔽秘儀的一面承載？作品只將兩面留給駐足凝望的觀者。",
+    backTitle: "正面觀水月之虛 · 背後納裝藏之實",
+    backText: "黃木背部留有矩形裝藏腔，昔日開光封存經卷、珠寶與五穀以激活神祇生命；可切換返回正面，對比垂目觀水的虛實呼應。",
+    svg: `<path d="M200 110 L175 180" stroke="#2d4f5e" stroke-width="2" stroke-dasharray="4 3"/>
+          <rect x="155" y="160" width="90" height="120" fill="none" stroke="#a63a2e" stroke-width="1.6" stroke-dasharray="5 4"/>
+          <text x="200" y="95" text-anchor="middle" fill="#2d4f5e" font-size="13" font-family="Noto Serif TC">低垂眼瞼・向內觀照</text>`
+  }
+];
+
+const byId=id=>document.getElementById(id);
+const compact=matchMedia('(max-width:920px),(max-height:560px)');
+const units=[];
+const photos=[...unit1Data,...unit2Data,{img:document.querySelector('.ming-stage img').src}];
+const local=new Map();
+const tip=byId('u1TipBox');
+tip.setAttribute('aria-live','polite');
+byId('u1Card3d').parentElement.after(tip);
+function button(label, action){
+  const b=document.createElement('button');
+  b.className='ctrl-btn';
+  b.textContent=label;
+  b.onclick=action;
+  return b;
+}
+function pressed(b,on){
+  b.classList.toggle('active',on);
+  b.setAttribute('aria-pressed',String(on));
+}
+function fit(u){
+  const {image,face,layer}=u;
+  if(!image.naturalWidth)return;
+  const scale=Math.min((face.clientWidth-28)/image.naturalWidth,(face.clientHeight-28)/image.naturalHeight);
+  const w=image.naturalWidth*scale,h=image.naturalHeight*scale;
+  Object.assign(layer.style,{width:w+'px',height:h+'px',left:(face.clientWidth-w)/2+'px',top:(face.clientHeight-h)/2+'px'});
+}
+function loadPhoto(old,n,u){
+  const frame=old.parentElement;
+  const image=old.cloneNode(false);
+  image.removeAttribute('src');
+  image.dataset.photo=n;
+  image.alt=photos[n].title||'明代銅水月觀音造像';
+  old.replaceWith(image);
+  if(u)u.image=image;
+  let status=frame.querySelector('.status');
+  if(!status){
+    status=document.createElement('div');
+    status.className='status';
+    status.setAttribute('role','status');
+    frame.append(status);
+  }
+  frame.classList.remove('failed');
+  frame.classList.add('pending');
+  status.textContent='圖像載入中…';
+  function finish(ok){
+    if(!image.isConnected)return;
+    clearTimeout(timer);
+    frame.classList.remove('pending');
+    frame.classList.toggle('failed',!ok);
+    status.textContent=ok?'':'圖像未能載入 · 可重試或選用本機圖片';
+    if(u){
+      if(ok)fit(u);
+      if(u===units[0])resetTip();
+    }
+  }
+  const timer=setTimeout(()=>finish(false),12000);
+  image.onload=()=>finish(true);
+  image.onerror=()=>finish(false);
+  image.src=local.get(n)||photos[n].img;
+}
+function refresh(n){
+  document.querySelectorAll('img[data-photo="'+n+'"]').forEach(img=>loadPhoto(img,n,units.find(u=>u.image===img)));
+}
+function actions(host,current){
+  const row=document.createElement('div');
+  row.className='source-actions';
+  const choose=button('選用本機圖片',()=>{
+    const n=current();
+    const input=document.createElement('input');
+    input.type='file';
+    input.accept='image/jpeg,image/png,image/webp,image/avif,image/gif';
+    input.onchange=()=>{
+      const file=input.files[0];
+      if(!file)return;
+      const test=new Image(),url=URL.createObjectURL(file);
+      test.onload=()=>{
+        if(local.has(n))URL.revokeObjectURL(local.get(n));
+        local.set(n,url);
+        refresh(n);
+      };
+      test.onerror=()=>{URL.revokeObjectURL(url);alert('無法讀取圖片，請選擇其他檔案。')};
+      test.src=url;
+    };
+    input.click();
+  });
+  choose.title='只在本頁使用，重新整理後還原';
+  row.append(button('重試原圖',()=>{
+    const n=current();
+    if(local.has(n))URL.revokeObjectURL(local.get(n));
+    local.delete(n);
+    refresh(n);
+  }),choose);
+  host.append(row);
+}
+function resetTip(){
+  const u=units[0];
+  const missing=u.face.matches('.failed,.pending');
+  tip.replaceChildren(missing?'結構解說 ':'點選光點查看結構解說');
+  if(missing)u.data[u.index].hotspots.forEach((h,i)=>{
+    tip.append(button(String(i+1),()=>showU1Tip(i)));
+  });
+}
+function showU1Tip(i){
+  resetTip();
+  const detail=document.createElement('p');
+  detail.textContent=unit1Data[units[0].index].hotspots[i].tip;
+  tip.append(detail);
+}
+function flip(u,on=!u.flipped){
+  u.flipped=on;
+  const card=byId(u.id+'Card3d'),b=byId(u.id+'FlipBtn');
+  card.classList.toggle('flipped',on);
+  u.face.inert=on;
+  card.querySelector('.back').inert=!on;
+  pressed(b,on);
+  b.textContent=on?'返回正面視角':'背面示意';
+  if(u===units[0])tip.classList.toggle('visible',!on&&u.face.classList.contains('xray-mode'));
+}
+function flipU1(){flip(units[0])}
+function flipU2(){flip(units[1])}
+function setU1Mode(mode){
+  const u=units[0],x=mode==='xray';
+  u.face.classList.toggle('xray-mode',x);
+  pressed(byId('u1LightBtn'),!x);
+  pressed(byId('u1XrayBtn'),x);
+  byId('u1XrayBtn').classList.toggle('xray-on',x);
+  flip(u,false);
+}
+function toggleU2Overlay(){
+  const u=units[1];
+  if(u.flipped)flip(u,false);
+  const on=u.layer.classList.toggle('visible');
+  const b=byId('u2OverlayBtn');
+  pressed(b,on);
+  b.textContent='構圖示意線：'+(on?'開啟':'關閉');
+}
+function toggleIIIFScale(){
+  const on=byId('iiifBox').classList.toggle('true-scale');
+  const b=byId('iiifScaleBtn');
+  pressed(b,on);
+  b.textContent=on?'恢復同等視窗尺寸':'比較高度（53 cm 與 15 cm）';
+}
+function select(u,i){
+  if(i===u.index)return;
+  u.index=i;
+  flip(u,false);
+  const d=u.data[i],n=i+u.start;
+  for(const key of ['BackTitle','BackText'])byId(u.id+key).textContent=d[key[0].toLowerCase()+key.slice(1)];
+  byId(u.id+'Label').textContent='0'+(n+1)+' / 08 · '+d.title;
+  byId(u.id+'Link').href=d.link;
+  u.cards.forEach((c,j)=>{
+    c.classList.toggle('is-active',i===j);
+    c.setAttribute('aria-pressed',String(i===j));
+    pressed(u.buttons[j],i===j);
+  });
+  loadPhoto(u.image,n,u);
+  if(d.hotspots){
+    u.layer.replaceChildren(...d.hotspots.map((h,j)=>{
+      const dot=button('',()=>showU1Tip(j));
+      dot.className='hotspot-dot';
+      dot.style.left=h.x+'%';
+      dot.style.top=h.y+'%';
+      dot.setAttribute('aria-label',h.tip.split('】')[0].slice(1));
+      return dot;
+    }));
+    resetTip();
+  }else u.layer.innerHTML=d.svg;
+}
+function setup(id,data,start){
+  const stack=byId(id+'Cards'),face=byId(id+'FrontFace');
+  const u={id,data,start,face,image:byId(id+'Img'),layer:byId(id==='u1'?'u1Hotspots':'u2SvgOverlay'),cards:[],buttons:[],index:-1};
+  units.push(u);
+  const picker=document.createElement('div');
+  picker.className='picker';
+  stack.previousElementSibling.prepend(picker);
+  data.forEach((d,i)=>{
+    const b=button('0'+(start+i+1),()=>select(u,i));
+    b.setAttribute('aria-label',d.title);
+    picker.append(b);
+    u.buttons.push(b);
+    const c=document.createElement('article');
+    c.className='exhibit-card';
+    c.tabIndex=0;
+    c.setAttribute('role','button');
+    c.innerHTML='<div class="ex-num">'+d.num+'</div><h3>'+d.title+'</h3><div class="ex-meta">'+d.meta+'</div><p>'+d.p1+'</p><p>'+d.p2+'</p>';
+    c.onclick=()=>select(u,i);
+    c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(u,i)}};
+    stack.append(c);
+    u.cards.push(c);
+  });
+  actions(byId(id+'Label').parentElement,()=>start+u.index);
+  select(u,0);
+  if(window.ResizeObserver)new ResizeObserver(()=>fit(u)).observe(face);
+}
+setup('u1',unit1Data,0);
+setup('u2',unit2Data,3);
+setU1Mode('light');
+pressed(byId('u2OverlayBtn'),true);
+pressed(byId('iiifScaleBtn'),false);
+loadPhoto(document.querySelector('.ming-stage img'),7);
+actions(document.querySelector('.finale-grid .stage-caption-bar'),()=>7);
+document.querySelectorAll('.iiif-stage img').forEach((img,i)=>{
+  const n=i?7:0;
+  actions(img.parentElement.parentElement,()=>n);
+  loadPhoto(img,n);
+});
+const spot=byId('u1Spot');
+function moveLight(e){
+  const r=e.currentTarget.getBoundingClientRect();
+  spot.style.setProperty('--mx',e.clientX-r.left+'px');
+  spot.style.setProperty('--my',e.clientY-r.top+'px');
+}
+units[0].face.onpointermove=units[0].face.onpointerdown=moveLight;
+units[0].face.onpointerleave=e=>{if(e.pointerType==='mouse')spot.removeAttribute('style')};
+const links=[...document.querySelectorAll('.nav-links a')];
+function sync(){
+  const height=document.documentElement.scrollHeight-innerHeight;
+  const progress=height>0?Math.min(1,Math.max(0,scrollY/height)):0;
+  byId('progressBar').style.width=progress*100+'%';
+  const top=byId('navbar').offsetHeight;
+  const section=byId('unit2').getBoundingClientRect();
+  byId('navbar').classList.toggle('light-nav',section.top<=top&&section.bottom>top);
+  const current=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=top+32).pop()||links[0];
+  links.forEach(a=>a===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+  if(compact.matches)return;
+  for(const u of units){
+    const rects=u.cards.map(c=>c.getBoundingClientRect());
+    const y=innerHeight*.46;
+    if(rects[0].top>y||rects[rects.length-1].bottom<y)continue;
+    let i=0;
+    while(i+1<rects.length&&y>(rects[i].bottom+rects[i+1].top)/2)i++;
+    select(u,i);
+  }
+}
+let scheduled=false;
+addEventListener('scroll',()=>{
+  if(!scheduled)requestAnimationFrame(()=>{scheduled=false;sync()});
+  scheduled=true;
+},{passive:true});
+addEventListener('resize',()=>{units.forEach(fit);sync()});
+addEventListener('pageshow',sync);
+sync();
+
+</script>
+</body>
+</html>
